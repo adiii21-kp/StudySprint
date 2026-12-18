@@ -1,210 +1,506 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StudySprint ✨ Smart Study Planner</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7564dc">
+<title>StudySprint | Smart Study Planner</title>
 <style>
-*{box-sizing:border-box;font-family:'Poppins',Arial,sans-serif}
-body{margin:0;background:#0f0f1a;color:#fff;padding:0 12px 40px;background-image:linear-gradient(180deg,#1a0b2e,#0f0f1a)}
-.top{background:linear-gradient(135deg,#a855f7,#ec4899,#facc15);border-radius:0 0 24px 24px;padding:22px 16px;text-align:center;margin:0 -12px 14px;box-shadow:0 8px 30px rgba(168,85,247,.4)}
-.top h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.5px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.2)}
-.top p{margin:6px 0 0;opacity:.9;font-size:13px}
-.badge{display:inline-block;background:rgba(255,255,255,.25);padding:5px 12px;border-radius:20px;font-size:12px;margin-top:10px;backdrop-filter:blur(10px)}
-.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:16px;margin-bottom:14px;backdrop-filter:blur(12px)}
-.card.light{background:#fff;color:#222}
-h3{margin:0 0 10px;font-size:16px}
-input,select{width:100%;padding:12px;margin:5px 0;border-radius:12px;border:1.5px solid #e5e5e5;font-size:14px;background:#fff;color:#222;outline:none}
-input:focus,select:focus{border-color:#a855f7}
-button{width:100%;padding:12px;margin:5px 0;border-radius:12px;border:none;font-size:14px;font-weight:700;cursor:pointer}
-.btn-main{background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;box-shadow:0 4px 15px rgba(236,72,153,.4)}
-.btn-green{background:linear-gradient(90deg,#22c55e,#a3e635);color:#000}
-.btn-gray{background:#2a2a3a;color:#fff}
-button.small{width:auto;padding:7px 12px;font-size:12px;margin:2px;border-radius:8px}
-button.edit{background:#f59e0b;color:#fff} button.del{background:#ef4444;color:#fff}
-.bar{height:16px;background:rgba(255,255,255,.15);border-radius:20px;overflow:hidden}
-.fill{height:100%;background:linear-gradient(90deg,#a855f7,#ec4899,#facc15);width:0%;transition:.5s}
-.alert{background:#fff;color:#222;border-left:5px solid #f59e0b;padding:11px;border-radius:12px;margin:7px 0;font-size:13px}
-.alert.green{border-color:#22c55e;background:#dcfce7}
-.alert.blue{border-color:#3b82f6;background:#dbeafe}
-table{width:100%;border-collapse:collapse;font-size:13px;color:#222}
-td,th{padding:9px;border-bottom:1px solid #eee;text-align:left}
-.flex{display:flex;gap:8px} .flex>div{flex:1;background:#fff;color:#222;border-radius:14px;padding:12px;text-align:center}
-.big{font-size:20px;font-weight:800}
-.chip{display:inline-block;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700;color:#fff;margin:2px}
-.maths{background:#a855f7}.science{background:#22c55e}.english{background:#3b82f6}.hindi{background:#f97316}.sst{background:#ec4899}.other{background:#64748b}
-canvas{width:100%;height:140px;background:#fff;border-radius:12px}
-.timer{font-size:48px;text-align:center;font-weight:800;background:linear-gradient(90deg,#facc15,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:8px 0}
-.coach{background:#fff;color:#222;padding:13px;border-radius:14px;font-size:13.5px;line-height:1.7}
-.tt{background:#fff;color:#222;border-radius:14px;padding:12px;margin:8px 0;font-size:13.5px;line-height:1.7}
-.pill{font-size:11px;background:#facc15;color:#000;padding:3px 8px;border-radius:20px;font-weight:700}
+:root {
+  --purple:#7564dc; --dark:#282344; --light:#f5f3ff;
+  --muted:#77738d; --white:#fff; --pink:#f4e8ff;
+  --green:#dff7eb; --border:#e9e6f4;
+}
+* {box-sizing:border-box}
+body {
+  margin:0; background:#f7f6fc; color:var(--dark);
+  font-family:Arial,sans-serif;
+}
+header {
+  background:linear-gradient(120deg,#7564dc,#a18be9);
+  color:white; padding:23px 18px 20px;
+}
+.top {display:flex;justify-content:space-between;align-items:center}
+.logo {font-size:23px;font-weight:800;letter-spacing:-1px}
+.tag {font-size:12px;opacity:.9;margin-top:5px}
+main {max-width:850px;margin:auto;padding:16px 14px 90px}
+nav {
+  display:flex;gap:7px;overflow-x:auto;padding:10px 0 15px;
+  scrollbar-width:none;
+}
+nav button {
+  border:0;border-radius:22px;padding:11px 15px;
+  background:white;color:#625d78;font-weight:700;
+  white-space:nowrap;cursor:pointer;
+}
+nav button.active {background:var(--purple);color:white}
+.page {display:none}
+.page.active {display:block}
+h2 {font-size:21px;margin:12px 0 5px}
+.sub {color:var(--muted);font-size:13px;margin:0 0 17px}
+.grid {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+}
+.card {
+  background:white;border:1px solid var(--border);
+  border-radius:17px;padding:16px;margin-bottom:13px;
+  box-shadow:0 3px 12px #30245b08;
+}
+.metric {font-size:26px;font-weight:800;margin:8px 0 3px}
+.small {font-size:12px;color:var(--muted)}
+.card-title {font-weight:700;font-size:14px}
+.progress {height:9px;background:#eeeaf9;border-radius:10px;overflow:hidden;margin:12px 0}
+.progress span {display:block;height:100%;background:var(--purple);width:0%}
+input,select,textarea {
+  width:100%;padding:12px;border:1px solid #dedbea;
+  border-radius:10px;background:white;font-size:14px;
+  margin:6px 0 13px;color:var(--dark);
+}
+label {font-size:13px;font-weight:700}
+button {font-family:inherit}
+.primary {
+  border:0;background:var(--purple);color:white;
+  padding:12px 17px;border-radius:11px;font-weight:700;
+  cursor:pointer;
+}
+.secondary {
+  border:1px solid var(--border);background:white;color:var(--dark);
+  padding:9px 12px;border-radius:10px;font-weight:700;cursor:pointer;
+}
+.danger {color:#c14d68}
+.notice {
+  padding:12px;border-radius:12px;background:var(--light);
+  margin:9px 0;font-size:13px;line-height:1.5;
+}
+.notice.warning {background:#fff5e7}
+.notice.good {background:var(--green)}
+.subject-row {
+  display:flex;justify-content:space-between;gap:10px;
+  align-items:center;margin:12px 0;font-size:13px;
+}
+.bar {height:8px;background:#eeeaf9;border-radius:9px;flex:1;overflow:hidden}
+.bar span {display:block;background:#9a83e8;height:100%}
+.entry {
+  padding:13px 0;border-bottom:1px solid var(--border);
+}
+.entry:last-child {border-bottom:0}
+.entry strong {font-size:14px}
+.entry-actions {display:flex;gap:7px;margin-top:9px}
+.entry-actions button {font-size:12px}
+.day {
+  border:1px solid var(--border);border-radius:12px;
+  padding:12px;margin:9px 0;background:white;
+}
+.day strong {font-size:13px}
+.day p {font-size:13px;color:var(--muted);margin:7px 0 0}
+.empty {text-align:center;padding:25px 10px;color:var(--muted);font-size:13px}
+footer {text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(max-width:430px) {
+  main {padding-left:12px;padding-right:12px}
+  .grid {gap:9px}
+  .card {padding:13px}
+  .metric {font-size:23px}
+}
 </style>
 </head>
 <body>
-<div class="top">
-<h1>✨ StudySprint</h1>
-<p>Your Study Glow-Up Planner 💅📚</p>
-<div class="badge">🔥 No more boring padhai • Smart • Aesthetic • Gen Z</div>
-</div>
+<header>
+  <div class="top">
+    <div>
+      <div class="logo">✦ StudySprint</div>
+      <div class="tag">Plan smarter. Learn better. Grow every day.</div>
+    </div>
+    <div style="font-size:25px">📚</div>
+  </div>
+</header>
 
-<div class="card">
-<h3>🗓️ Smart Time Table <span class="pill">AI POWERED</span></h3>
-<p style="font-size:12.5px;opacity:.8">Exam date + Daily Hours + Syllabus dalo. App tumhare weak subjects ko zyada time deke pura plan bana dega. Science compulsory nahi hai!</p>
-<input type="date" id="examDate">
-<input type="number" id="dailyHours" placeholder="Roz kitne hours? e.g. 3">
-<p style="font-size:13px;margin:8px 0 2px"><b>Syllabus left - Chapters:</b></p>
-<div class="flex"><span class="chip maths">Maths</span><input type="number" id="syllMaths" placeholder="e.g. 5"></div>
-<div class="flex"><span class="chip science">Science</span><input type="number" id="syllScience" placeholder="e.g. 4"></div>
-<div class="flex"><span class="chip english">English</span><input type="number" id="syllEnglish" placeholder="e.g. 3"></div>
-<div class="flex"><span class="chip hindi">Hindi</span><input type="number" id="syllHindi" placeholder="e.g. 2"></div>
-<div class="flex"><span class="chip sst">SST</span><input type="number" id="syllSST" placeholder="e.g. 4"></div>
-<input type="text" id="customSub" placeholder="Aur subject? e.g. Computer - 3">
-<button class="btn-green" onclick="makeTimetable()">✨ Make My Smart Time Table</button>
-<div id="timetableOut"></div>
-<p id="countdown" style="font-weight:700;text-align:center;margin:8px 0 0"></p>
-</div>
+<main>
+<nav id="navigation">
+  <button class="active" data-page="dashboard">Dashboard</button>
+  <button data-page="planner">Smart Planner</button>
+  <button data-page="add">Add Study</button>
+  <button data-page="history">History</button>
+  <button data-page="reminders">Reminders</button>
+</nav>
 
-<div class="card">
-<h3>🎯 Weekly Goal</h3>
-<div class="flex" style="background:transparent;padding:0"><input type="number" id="goalInput" placeholder="Goal hours e.g. 10"><button class="btn-main" style="width:130px" onclick="saveGoal()">Set Goal</button></div>
-<p id="goalText" style="font-size:13px"></p><div class="bar"><div class="fill" id="progressFill"></div></div><p id="progressText" style="font-size:13px"></p>
-</div>
+<section class="page active" id="dashboard">
+  <h2>Your Dashboard ✨</h2>
+  <p class="sub">A little progress every day adds up.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="small">Study time · last 7 days</div>
+      <div class="metric" id="totalHours">0h</div>
+      <div class="small">Your learning time</div>
+    </div>
+    <div class="card">
+      <div class="small">Study sessions</div>
+      <div class="metric" id="totalSessions">0</div>
+      <div class="small">Sessions in last 7 days</div>
+    </div>
+    <div class="card">
+      <div class="small">Subjects</div>
+      <div class="metric" id="subjectCount">0</div>
+      <div class="small">Subjects you're tracking</div>
+    </div>
+    <div class="card">
+      <div class="small">Weekly goal</div>
+      <div class="metric" id="goalHours">10h</div>
+      <div class="small">Your target</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Weekly progress</div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <div class="small" id="progressText">0 of 10 hours completed</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Study time by subject</div>
+    <div id="subjectChart"><div class="empty">Add subjects and study sessions to see your chart.</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Subject to revise</div>
+    <p id="weakest" class="small">Your confidence insights will appear here.</p>
+  </div>
+  <div class="card">
+    <div class="card-title">Quick reminders</div>
+    <div id="dashboardAlerts"></div>
+  </div>
+</section>
 
-<div class="card">
-<h3>🍅 Focus Timer <span class="pill">POMODORO</span></h3>
-<div class="timer" id="timerDisplay">25:00</div>
-<div class="flex" style="background:transparent;padding:0"><button class="btn-green" onclick="startTimer()">Start ▶</button><button class="btn-gray" onclick="pauseTimer()">Pause ⏸</button><button class="btn-main" onclick="resetTimer()">Reset ↺</button></div>
-<p style="text-align:center;font-size:12px;opacity:.7">25 min Focus • 5 min Break • Stay locked in 🔒</p>
-</div>
+<section class="page" id="planner">
+  <h2>Smart Planner 🗓️</h2>
+  <p class="sub">Create a simple rotating study plan using all your subjects.</p>
+  <div class="card">
+    <label for="subjects">Enter all your subjects, separated by commas</label>
+    <textarea id="subjects" rows="3" placeholder="Example: Maths, Science, English, History"></textarea>
+    <label for="examDate">Your exam date</label>
+    <input id="examDate" type="date">
+    <label for="dailyHours">Available study hours per day</label>
+    <input id="dailyHours" type="number" min="1" max="16" value="3">
+    <label for="weeklyGoal">Weekly study goal (hours)</label>
+    <input id="weeklyGoal" type="number" min="1" max="100" value="10">
+    <button class="primary" id="generatePlan">Create my timetable ✨</button>
+    <p class="small" id="plannerMessage"></p>
+  </div>
+  <div id="timetable"></div>
+</section>
 
-<div class="card" style="text-align:center">
-<h3>🔥 Study Streak</h3>
-<p style="font-size:26px;font-weight:800;margin:6px 0" id="streakText">🔥 0 Days</p>
-<p style="font-size:12px;opacity:.7" id="streakSub">Log today to start your streak!</p>
-</div>
+<section class="page" id="add">
+  <h2 id="formHeading">Add a study session ✍️</h2>
+  <p class="sub">Record what you studied today.</p>
+  <div class="card">
+    <form id="studyForm">
+      <label for="studyDate">Date</label>
+      <input id="studyDate" type="date" required>
+      <label for="studySubject">Subject</label>
+      <select id="studySubject" required>
+        <option value="">Choose a subject</option>
+      </select>
+      <label for="minutes">Minutes studied</label>
+      <input id="minutes" type="number" min="1" step="1" placeholder="Example: 45" required>
+      <label for="confidence">How confident do you feel? (1–5)</label>
+      <select id="confidence" required>
+        <option value="">Choose confidence</option>
+        <option value="1">1 — Need lots of practice</option>
+        <option value="2">2 — Still learning</option>
+        <option value="3">3 — Getting better</option>
+        <option value="4">4 — Good understanding</option>
+        <option value="5">5 — Very confident</option>
+      </select>
+      <button class="primary" type="submit" id="saveEntry">Save study session</button>
+      <button class="secondary" type="button" id="cancelEdit" style="display:none">Cancel edit</button>
+      <p class="small" id="formMessage"></p>
+    </form>
+  </div>
+</section>
 
-<div class="card light">
-<h3>➕ Add Study Entry <span class="pill">F1</span></h3>
-<input type="date" id="date">
-<select id="subject"><option value="">Select Subject 💜</option><option>Maths</option><option>Science</option><option>English</option><option>Hindi</option><option>Social Science</option><option>Other</option></select>
-<input type="number" id="minutes" placeholder="Minutes studied e.g. 45">
-<select id="confidence"><option value="">Confidence (1-5) ✨</option><option value="1">1 - Bro, kuch nahi aaya 😭</option><option value="2">2 - Thoda-thoda 😕</option><option value="3">3 - Medium 🙂</option><option value="4">4 - Almost done 😎</option><option value="5">5 - Full Pro 🔥</option></select>
-<input type="text" id="topic" placeholder="Topic e.g. Algebra">
-<button class="btn-main" onclick="addEntry()">Save Entry 💾</button><p id="msg" style="color:red;font-size:13px"></p>
-</div>
+<section class="page" id="history">
+  <h2>Study History 📖</h2>
+  <p class="sub">Your saved learning sessions.</p>
+  <div class="card">
+    <label for="searchHistory">Search by subject or date</label>
+    <input id="searchHistory" type="search" placeholder="Search history...">
+    <label for="filterSubject">Filter by subject</label>
+    <select id="filterSubject"><option value="">All subjects</option></select>
+    <div id="historyList"></div>
+  </div>
+  <div class="card">
+    <button class="secondary" id="exportData">Export my records</button>
+    <label for="importData" style="display:block;margin-top:15px">Import saved records (JSON)</label>
+    <input id="importData" type="file" accept=".json,application/json">
+    <p class="small">Keep a backup of your study records by exporting them.</p>
+  </div>
+</section>
 
-<div class="card">
-<h3>📊 Dashboard - Last 7 Days</h3>
-<div class="flex"><div><div class="big" id="totalHours">0h</div><small>Total Hours</small></div><div><div class="big" id="totalSessions">0</div><small>Sessions</small></div><div><div class="big" id="weakSub">-</div><small>Weakest Subject</small></div></div>
-<h4 style="font-size:14px;margin:14px 0 6px">Study Time Per Subject 🎨</h4>
-<canvas id="chart" width="300" height="140"></canvas><div id="subjectList"></div>
-</div>
+<section class="page" id="reminders">
+  <h2>Your Smart Reminders 🔔</h2>
+  <p class="sub">Stay connected with every subject.</p>
+  <div class="card">
+    <div class="card-title">Subject reminders</div>
+    <div id="allAlerts"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Weekly goal reminder</div>
+    <div id="goalAlert"></div>
+  </div>
+</section>
 
-<div class="card">
-<h3>🤖 AI Study Coach <span class="pill">SMART</span></h3>
-<div class="coach" id="coachBox"></div>
-<button class="btn-main" onclick="render()">Get New Suggestion ✨</button>
-</div>
-
-<div class="card">
-<h3>🔔 Smart Alerts - Har Subject Ke Liye</h3>
-<div id="alerts"></div>
-</div>
-
-<div class="card light">
-<h3>🔍 Filter / Search <span class="pill">F4</span></h3>
-<div class="flex" style="background:transparent;padding:0"><select id="filterSub" onchange="render()"><option value="">All Subjects</option><option>Maths</option><option>Science</option><option>English</option><option>Hindi</option><option>Social Science</option><option>Other</option></select><input type="date" id="fromDate" onchange="render()"><input type="date" id="toDate" onchange="render()"></div>
-<input type="text" id="search" placeholder="Search topic..." oninput="render()"><button class="btn-gray" onclick="clearFilter()">Clear Filter</button>
-</div>
-
-<div class="card light"><h3>[STRIPPED 3 bytes] history <span class="pill">F2 + F3</span></h3><table><thead><tr><th>Date</th><th>Subject</th><th>Min</th><th>Conf</th><th>Action</th></tr></thead><tbody id="history"></tbody></table></div>
+<footer>StudySprint · Your personal study companion</footer>
+</main>
 
 <script>
-let entries=JSON.parse(localStorage.getItem('studysprint')||'[]');
-let goal=parseFloat(localStorage.getItem('goal')||'10');
-let examDate=localStorage.getItem('examDate')||'';
-let editId=null; let timerSec=25*60, timerInt=null, isBreak=false;
-document.getElementById('goalInput').value=goal;
-document.getElementById('date').valueAsDate=new Date();
-if(examDate) document.getElementById('examDate').value=examDate;
-function saveGoal(){let g=parseFloat(document.getElementById('goalInput').value); if(!g||g<=0){alert('Enter valid goal');return;} goal=g; localStorage.setItem('goal',g); render();}
-function save(){localStorage.setItem('studysprint',JSON.stringify(entries));}
-function addEntry(){let date=document.getElementById('date').value, subject=document.getElementById('subject').value, minutes=parseFloat(document.getElementById('minutes').value), conf=parseInt(document.getElementById('confidence').value), topic=document.getElementById('topic').value.trim(); let msg=document.getElementById('msg'); if(!date||!subject||!minutes||!conf){msg.textContent='Please fill all required fields!';return;} if(minutes<=0||minutes>1440){msg.textContent='Minutes must be 1 to 1440';return;} if(new Date(date)>new Date().setHours(23,59,59)){msg.textContent='Future date not allowed!';return;} msg.textContent=''; if(editId){let e=entries.find(x=>x.id==editId); e.date=date;e.subject=subject;e.minutes=minutes;e.conf=conf;e.topic=topic; editId=null;} else entries.push({id:Date.now(),date,subject,minutes,conf,topic}); save(); document.getElementById('minutes').value=''; document.getElementById('topic').value=''; render(); alert('Saved! ✨');}
-function deleteEntry(id){if(confirm('Delete?')){entries=entries.filter(e=>e.id!=id);save();render();}}
-function editEntry(id){let e=entries.find(x=>x.id==id); editId=id; document.getElementById('date').value=e.date; document.getElementById('subject').value=e.subject; document.getElementById('minutes').value=e.minutes; document.getElementById('confidence').value=e.conf; document.getElementById('topic').value=e.topic||''; window.scrollTo(0,0);}
-function clearFilter(){document.getElementById('filterSub').value='';document.getElementById('fromDate').value='';document.getElementById('toDate').value='';document.getElementById('search').value='';render();}
-function updateTimer(){let m=Math.floor(timerSec/60), s=timerSec%60; document.getElementById('timerDisplay').textContent=(m<10?'0'+m:m)+':'+(s<10?'0'+s:s);}
-function startTimer(){if(timerInt) return; timerInt=setInterval(()=>{timerSec--; updateTimer(); if(timerSec<=0){clearInterval(timerInt); timerInt=null; if(!isBreak){alert('Focus done! 5 min break 💅'); timerSec=5*60; isBreak=true;} else {alert('Break over! Back to grind 🔥'); timerSec=25*60; isBreak=false;} updateTimer();}},1000);}
-function pauseTimer(){clearInterval(timerInt); timerInt=null;}
-function resetTimer(){pauseTimer(); timerSec=25*60; isBreak=false; updateTimer();}
-updateTimer();
-function colorFor(s){if(s=='Maths')return '#a855f7'; if(s=='Science')return '#22c55e'; if(s=='English')return '#3b82f6'; if(s=='Hindi')return '#f97316'; if(s=='Social Science')return '#ec4899'; return '#64748b';}
-function makeTimetable(){
- let exam=document.getElementById('examDate').value; let daily=parseFloat(document.getElementById('dailyHours').value);
- if(!exam||!daily){alert('Please enter Exam Date and Daily Hours');return;}
- localStorage.setItem('examDate',exam); examDate=exam;
- let syll={Maths:parseFloat(document.getElementById('syllMaths').value)||0, Science:parseFloat(document.getElementById('syllScience').value)||0, English:parseFloat(document.getElementById('syllEnglish').value)||0, Hindi:parseFloat(document.getElementById('syllHindi').value)||0, 'Social Science':parseFloat(document.getElementById('syllSST').value)||0};
- let custom=document.getElementById('customSub').value.trim();
- if(custom){let parts=custom.split('-'); if(parts.length==2) syll[parts[0].trim()]=parseFloat(parts[1])||0;}
- let confAvg={};
- for(let s in syll){let list=entries.filter(e=>e.subject==s); confAvg[s]=list.length? list.reduce((a,e)=>a+e.conf,0)/list.length : 3;}
- let today=new Date(); let days=Math.max(1, Math.ceil((new Date(exam)-today)/(1000*60*60*24)));
- let totalCh=Object.values(syll).reduce((a,b)=>a+b,0);
- if(totalCh==0){alert('Please enter at least 1 chapter');return;}
- let weights={}; let wTotal=0;
- for(let s in syll){if(syll[s]>0){weights[s]=syll[s]*(6-confAvg[s]); wTotal+=weights[s];}}
- let out=`<div class="tt"><b>📅 Exam in ${days} days • Roz ${daily}h • Total ${totalCh} chapters</b><br><br>`;
- for(let s in weights){let perDayMin=Math.round((weights[s]/wTotal)*daily*60); out+=`<span class="chip" style="background:${colorFor(s)}">${s}</span> - Roz <b>${perDayMin} min</b> • ${syll[s]} chapters • Confidence ${confAvg[s].toFixed(1)}/5 ${confAvg[s]<=2?'⚠️ Weak':''}<br>`;}
- out+=`<br><b>Tomorrow's Plan ✨</b><br>`;
- for(let s in weights){let perDayMin=Math.round((weights[s]/wTotal)*daily*60); out+=`• ${s} - ${perDayMin} min<br>`;}
- out+=`<br>💡 Weak subject ko zyada time, strong ko kam. Confidence badhega to Time Table khud update hoga.</div>`;
- document.getElementById('timetableOut').innerHTML=out; render();
+(function(){
+"use strict";
+
+const $ = id => document.getElementById(id);
+const today = () => {
+  const d = new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+};
+const dateFrom = s => new Date(s+"T12:00:00");
+const dayDiff = (a,b) => Math.floor((dateFrom(b)-dateFrom(a))/86400000);
+
+let data = load();
+let editingId = null;
+let timetable = [];
+
+function load(){
+  try {
+    return JSON.parse(localStorage.getItem("studysprint_data")) || {
+      subjects:[], goal:10, examDate:"", dailyHours:3, entries:[]
+    };
+  } catch(e) {
+    return {subjects:[],goal:10,examDate:"",dailyHours:3,entries:[]};
+  }
 }
-function render(){
- let fSub=document.getElementById('filterSub').value, from=document.getElementById('fromDate').value, to=document.getElementById('toDate').value, q=document.getElementById('search').value.toLowerCase();
- let filtered=[...entries].sort((a,b)=>b.date.localeCompare(a.date));
- if(fSub) filtered=filtered.filter(e=>e.subject==fSub);
- if(from) filtered=filtered.filter(e=>e.date>=from);
- if(to) filtered=filtered.filter(e=>e.date<=to);
- if(q) filtered=filtered.filter(e=>(e.topic||'').toLowerCase().includes(q)||e.subject.toLowerCase().includes(q));
- document.getElementById('history').innerHTML=filtered.map(e=>`<tr><td>${e.date}<br><small>${e.topic||''}</small></td><td><span class="chip" style="background:${colorFor(e.subject)}">${e.subject}</span></td><td>${e.minutes}</td><td>${e.conf}/5</td><td><button class="small edit" onclick="editEntry(${e.id})">Edit</button><button class="small del" onclick="deleteEntry(${e.id})">Del</button></td></tr>`).join('')||'<tr><td colspan=5>No entries yet - slay your first session! ✨</td></tr>';
- let today=new Date(); let seven=new Date(); seven.setDate(today.getDate()-6);
- let week=entries.filter(e=>{let d=new Date(e.date); return d>=seven && d<=today;});
- let totalMin=week.reduce((s,e)=>s+e.minutes,0); let totalH=(totalMin/60).toFixed(1);
- document.getElementById('totalHours').textContent=totalH+'h';
- document.getElementById('totalSessions').textContent=week.length;
- document.getElementById('goalText').textContent='Weekly Goal: '+goal+' hours';
- let perc=Math.min(100,(totalMin/(goal*60))*100);
- document.getElementById('progressFill').style.width=perc+'%';
- document.getElementById('progressText').textContent=Math.round(perc)+'% completed - '+ (perc>=100?'Slay! 🔥':'Keep going bestie 💪');
- let bySub={}, byConf={};
- week.forEach(e=>{bySub[e.subject]=(bySub[e.subject]||0)+e.minutes; if(!byConf[e.subject]) byConf[e.subject]=[]; byConf[e.subject].push(e.conf);});
- let weakest='-'; let low=6;
- for(let s in byConf){let avg=byConf[s].reduce((a,b)=>a+b,0)/byConf[s].length; if(avg<low){low=avg; weakest=s+' ('+avg.toFixed(1)+')';}}
- document.getElementById('weakSub').textContent=weakest;
- document.getElementById('subjectList').innerHTML=Object.keys(bySub).map(s=>`<p><span class="chip" style="background:${colorFor(s)}">${s}</span> ${(bySub[s]/60).toFixed(1)}h</p>`).join('')||'No data this week';
- let c=document.getElementById('chart'); let ctx=c.getContext('2d'); ctx.clearRect(0,0,300,140);
- let subs=Object.keys(bySub); let max=Math.max(...Object.values(bySub),1);
- subs.forEach((s,i)=>{let h=(bySub[s]/max)*100; ctx.fillStyle=colorFor(s); ctx.fillRect(10+i*48,130-h,35,h); ctx.fillStyle='#333'; ctx.font='bold 11px Poppins'; ctx.fillText(s.substring(0,6),10+i*48,140);});
- let alerts=document.getElementById('alerts'); let html='';
- let allSubjects=[...new Set(entries.map(e=>e.subject))];
- if(allSubjects.length==0) html+='<div class="alert blue">Add your first entry - phir har subject ka alert yaha aayega!</div>';
- allSubjects.forEach(s=>{let last=entries.filter(e=>e.subject==s).sort((a,b)=>b.date.localeCompare(a.date))[0]; let diff=Math.floor((today-new Date(last.date))/(1000*60*60*24)); if(diff>=3) html+=`<div class="alert">You haven't studied ${s} for ${diff} days. Time to revise it! 📖</div>`; else html+=`<div class="alert green">✅ ${s} - Last studied ${diff} day(s) ago. Good job bestie!</div>`;});
- let remaining=goal-parseFloat(totalH);
- if(remaining>0) html+=`<div class="alert">You're ${remaining.toFixed(1)} hours short of this week's target.</div>`;
- else if(entries.length>0) html+=`<div class="alert green">🎉 You reached this week's target! Slay!</div>`;
- alerts.innerHTML=html;
- if(examDate){let diff=Math.ceil((new Date(examDate)-today)/(1000*60*60*24)); document.getElementById('countdown').textContent=diff>=0?`📅 ${diff} days left for Exam!`:`Exam date passed`;}
- let dates=[...new Set(entries.map(e=>e.date))].sort().reverse();
- let streak=0; let cur=new Date(); cur.setHours(0,0,0,0);
- for(let i=0;i<dates.length;i++){let d=new Date(dates[i]); d.setHours(0,0,0,0); let diff=Math.floor((cur-d)/(1000*60*60*24)); if(diff==streak||(streak==0&&diff<=1)){streak++; cur=d;} else break;}
- document.getElementById('streakText').textContent='🔥 '+streak+' Days Streak';
- let coach='';
- if(entries.length==0) coach='👋 Hi bestie! I am your AI Coach. Pehle Exam Date aur Syllabus dalo, fir ek entry add karo - me tumhara Smart Time Table bana dungi! ✨';
- else{coach+=`📊 This week: <b>${totalH} hours</b> in ${week.length} sessions.<br>`; if(weakest!='-') coach+=`⚠️ Weakest: <b>${weakest}</b> - Time Table me isko zyada time milega.<br>`; if(remaining>0) coach+=`🎯 ${remaining.toFixed(1)} hours short ho. Thoda-thoda daily karke cover ho jayega.<br>`; coach+=`💡 Tip: Focus Timer se 25 min padho, 5 min break lo. Aesthetic + productive = slay! 💅`;}
- document.getElementById('coachBox').innerHTML=coach;
+function save(){
+  localStorage.setItem("studysprint_data",JSON.stringify(data));
 }
-render();
-</script>
-</body>
-  </html>
+function escapeHTML(s){
+  return String(s).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+function showPage(name){
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===name));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+  if(name==="dashboard") renderDashboard();
+  if(name==="history") renderHistory();
+  if(name==="reminders") renderAlerts();
+  if(name==="add") updateSubjectOptions();
+}
+$("navigation").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-page]");
+  if(b) showPage(b.dataset.page);
+});
+
+function updateSubjectOptions(){
+  const current=$("studySubject").value;
+  $("studySubject").innerHTML='<option value="">Choose a subject</option>'+
+    data.subjects.map(s=>`<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join("");
+  if(data.subjects.includes(current)) $("studySubject").value=current;
+  const filter=$("filterSubject").value;
+  $("filterSubject").innerHTML='<option value="">All subjects</option>'+
+    data.subjects.map(s=>`<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join("");
+  $("filterSubject").value=filter;
+}
+
+function last7(){
+  const start=new Date();
+  start.setDate(start.getDate()-6);
+  const startStr=start.getFullYear()+"-"+String(start.getMonth()+1).padStart(2,"0")+"-"+String(start.getDate()).padStart(2,"0");
+  return data.entries.filter(e=>e.date>=startStr && e.date<=today());
+}
+function hoursText(minutes){
+  const h=Math.floor(minutes/60),m=minutes%60;
+  return h ? h+"h "+(m?m+"m":"") : m+"m";
+}
+function renderDashboard(){
+  const entries=last7();
+  const total=entries.reduce((n,e)=>n+Number(e.minutes),0);
+  $("totalHours").textContent=hoursText(total);
+  $("totalSessions").textContent=entries.length;
+  $("subjectCount").textContent=data.subjects.length;
+  $("goalHours").textContent=data.goal+"h";
+  const target=Number(data.goal)*60;
+  const pct=target>0?Math.min(100,total/target*100):0;
+  $("progressBar").style.width=pct+"%";
+  $("progressText").textContent=hoursText(total)+" of "+data.goal+" hours completed";
+  const sums=data.subjects.map(s=>({
+    name:s,minutes:entries.filter(e=>e.subject===s).reduce((n,e)=>n+Number(e.minutes),0)
+  }));
+  const max=Math.max(1,...sums.map(x=>x.minutes));
+  $("subjectChart").innerHTML=sums.length?sums.map(x=>
+    `<div class="subject-row"><strong>${escapeHTML(x.name)}</strong><div class="bar"><span style="width:${x.minutes/max*100}%"></span></div><span>${hoursText(x.minutes)}</span></div>`
+  ).join(""):'<div class="empty">Add subjects in Smart Planner to see your chart.</div>';
+
+  const averages=data.subjects.map(s=>{
+    const records=data.entries.filter(e=>e.subject===s);
+    return {name:s,avg:records.length?records.reduce((n,e)=>n+Number(e.confidence),0)/records.length:null};
+  }).filter(x=>x.avg!==null).sort((a,b)=>a.avg-b.avg);
+  $("weakest").textContent=averages.length?
+    averages[0].name+" has your lowest average confidence ("+averages[0].avg.toFixed(1)+"/5). Give it some revision time!":
+    "Add confidence ratings to your study sessions to discover which subject needs more practice.";
+
+  const alerts=makeSubjectAlerts();
+  $("dashboardAlerts").innerHTML=alerts.slice(0,3).map(a=>`<div class="notice ${a.type}">${a.text}</div>`).join("")||
+    '<div class="notice good">You are all set. Keep up your learning routine!</div>';
+}
+
+function makeSubjectAlerts(){
+  return data.subjects.map(s=>{
+    const records=data.entries.filter(e=>e.subject===s).sort((a,b)=>b.date.localeCompare(a.date));
+    if(!records.length) return {type:"warning",text:"You haven't recorded any study time for "+escapeHTML(s)+" yet. Add it to your plan!"};
+    const gap=dayDiff(records[0].date,today());
+    if(gap>=3) return {type:"warning",text:"You haven't studied "+escapeHTML(s)+" for "+gap+" days. Time to revise it!"};
+    return {type:"good",text:"You're keeping "+escapeHTML(s)+" in your routine. Great work!"};
+  });
+}
+function renderAlerts(){
+  const alerts=makeSubjectAlerts();
+  $("allAlerts").innerHTML=alerts.length?alerts.map(a=>`<div class="notice ${a.type}">${a.text}</div>`).join(""):'<div class="empty">Add your subjects in Smart Planner to receive reminders.</div>';
+  const mins=last7().reduce((n,e)=>n+Number(e.minutes),0);
+  const remaining=Math.max(0,Number(data.goal)*60-mins);
+  $("goalAlert").innerHTML=remaining?
+    `<div class="notice warning">You have ${hoursText(remaining)} left to reach your weekly goal of ${data.goal} hours. Keep going!</div>`:
+    '<div class="notice good">Weekly goal completed! Amazing progress.</div>';
+}
+
+function renderHistory(){
+  const q=$("searchHistory").value.toLowerCase().trim();
+  const f=$("filterSubject").value;
+  const records=[...data.entries].sort((a,b)=>b.date.localeCompare(a.date));
+  const shown=records.filter(e=>
+    (!f||e.subject===f) &&
+    (!q||e.subject.toLowerCase().includes(q)||e.date.includes(q))
+  );
+  $("historyList").innerHTML=shown.length?shown.map(e=>`
+    <div class="entry">
+      <strong>${escapeHTML(e.subject)}</strong>
+      <div class="small">${escapeHTML(e.date)} · ${hoursText(Number(e.minutes))} · Confidence ${e.confidence}/5</div>
+      <div class="entry-actions">
+        <button class="secondary" data-edit="${e.id}">Edit</button>
+        <button class="secondary danger" data-delete="${e.id}">Delete</button>
+      </div>
+    </div>`).join(""):'<div class="empty">No matching study sessions yet.</div>';
+}
+$("historyList").addEventListener("click",e=>{
+  const edit=e.target.closest("[data-edit]");
+  const del=e.target.closest("[data-delete]");
+  if(edit) startEdit(edit.dataset.edit);
+  if(del && confirm("Delete this study session?")){
+    data.entries=data.entries.filter(x=>x.id!==del.dataset.delete);
+    save();renderHistory();renderDashboard();renderAlerts();
+  }
+});
+$("searchHistory").addEventListener("input",renderHistory);
+$("filterSubject").addEventListener("change",renderHistory);
+
+function startEdit(id){
+  const e=data.entries.find(x=>x.id===id);
+  if(!e)return;
+  editingId=id;
+  updateSubjectOptions();
+  $("studyDate").value=e.date;
+  $("studySubject").value=e.subject;
+  $("minutes").value=e.minutes;
+  $("confidence").value=e.confidence;
+  $("formHeading").textContent="Edit study session";
+  $("saveEntry").textContent="Update session";
+  $("cancelEdit").style.display="inline-block";
+  $("formMessage").textContent="";
+  showPage("add");
+}
+function resetForm(){
+  editingId=null;
+  $("studyForm").reset();
+  $("studyDate").value=today();
+  $("formHeading").textContent="Add a study session ✍️";
+  $("saveEntry").textContent="Save study session";
+  $("cancelEdit").style.display="none";
+}
+$("cancelEdit").addEventListener("click",resetForm);
+
+$("studyForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const date=$("studyDate").value;
+  const subject=$("studySubject").value;
+  const minutes=Number($("minutes").value);
+  const confidence=Number($("confidence").value);
+  if(!date||!subject||!Number.isInteger(minutes)||minutes<=0||!confidence){
+    $("formMessage").textContent="Please complete every field with valid information.";
+    return;
+  }
+  if(date>today()){
+    $("formMessage").textContent="Please choose today or an earlier date.";
+    return;
+  }
+  const entry={id:editingId||String(Date.now()),date,subject,minutes,confidence};
+  if(editingId){
+    data.entries=data.entries.map(x=>x.id===editingId?entry:x);
+  } else {
+    data.entries.push(entry);
+  }
+  save();
+  $("formMessage").textContent=editingId?"Your session has been updated!":"Your study session has been saved!";
+  resetForm();
+  renderDashboard();renderHistory();renderAlerts();
+  updateSubjectOptions();
+});
+
+$("generatePlan").addEventListener("click",()=>{
+  const subjects=$("subjects").value.split(",").map(s=>s.trim()).filter(Boolean);
+  const exam=$("examDate").value;
+  const daily=Number($("dailyHours").value);
+  const goal=Number($("weeklyGoal").value);
+  if(!subjects.length){
+    $("plannerMessage").textContent="Please enter at least one subject.";
+    return;
+  }
+  if(new Set(subjects.map(s=>s.toLowerCase())).size!==subjects.length){
+    $("plannerMessage").textContent="Please remove repeated subject names.";
+    return;
+  }
+  if(!Number.isInteger(daily)||daily<1||daily>16||!Number.isInteger(goal)||goal<1||goal>100){
+    $("plannerMessage").textContent="Enter valid daily hours (1–16) and weekly goal (1–100).";
+    return;
+  }
+  if(exam && exam<today()){
+    $("plannerMessage").textContent="Exam date cannot be in the past.";
+    return;
+  }
+  data.subjects=subjects;
+  data.examDate=exam;
+  data.dailyHours=daily;
+  data.goal=goal;
+  save();
+  updateSubjectOptions();
+  renderDashboard();renderAlerts();
+  timetable=[];
+  const end=exam||today();
+  let current=dateFrom(today());
+  const last=dateFrom(end);
+  let i=0;
+  while(current<=last && timetable.length<60){
+    const date=current.getFullYear()+"-"+String(current.getMonth()+1).padStart(2,"0")+"-"+String(current.getDate()).padStart(2,"0");
+    const subject=subjects[i%subjects.length];
+    timetable.push({date,subject});
+    current.setDate(current.getDate()+1);
+    i++;
+  }
+  $("plannerMessage").textContent="Your timetable is ready! Subjects rotate so every subject gets a turn.";
+  renderTimetable();
+});
+
+function renderTimetable(){
+  $("timetable").innerHTML=timetable.length?
+    '<h2>Your study timetable</h2><p class="sub">Suggested daily rotation · '+data.dailyHours+' available hours per day</p>'+
+    timetable.map((x,i)=>`<div class="day"><strong>Day ${i+1} · ${escapeHTML(x.date)}</strong><p>📚 ${escapeHTML(x.subject)} · Suggested study time: ${Math.round(data.dailyHours*60/Math.min(data.subjects.length,3))} minutes</p></div>`).join("")+
+    '<p class="small">This is a rule-based rotating plan, not an AI-generated schedule. Adjust it to your school and personal routine.</p>':'';
+}
+
+$("exportData").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document
