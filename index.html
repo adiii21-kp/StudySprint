@@ -1,134 +1,600 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StudySprint - Smart Study Planner</title>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+<title>StudySprint</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#f3f0ff;color:#2d2a4a;padding-bottom:40px}
-.header{background:linear-gradient(180deg,#7c5cff,#8b7cff);border-radius:0 0 28px 28px;padding:22px 18px 34px;color:#fff}
-.header h1{margin:0;font-size:24px;font-weight:800}
-.header p{margin:6px 0 0;opacity:.9;font-size:13px}
-.tabs{display:flex;gap:8px;padding:14px 14px 0;overflow-x:auto;position:relative;top:-18px}
-.tabs button{border:none;padding:12px 20px;border-radius:25px;background:#fff;font-weight:700;font-size:14px;color:#555;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.tabs button.active{background:#6d5cff;color:#fff}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#f3f0ff;
+font-family:Arial,sans-serif;
+color:#2d2a4a;
+padding-bottom:40px;
+}
+.header{
+background:#7c5cff;
+border-radius:0 0 28px 28px;
+padding:22px 18px 34px;
+color:#fff;
+}
+.header h1{margin:0;font-size:24px}
+.header p{margin:6px 0 0;font-size:13px}
+.tabs{
+display:flex;
+gap:8px;
+padding:14px 14px 0;
+position:relative;
+top:-18px;
+}
+.tabs button{
+border:none;
+padding:12px 18px;
+border-radius:25px;
+background:#fff;
+font-weight:700;
+color:#555;
+cursor:pointer;
+}
+.tabs button.active{
+background:#6d5cff;
+color:#fff;
+}
 .wrap{padding:0 14px}
-h2{font-size:26px;margin:10px 0 2px} .sub{color:#777;font-size:14px;margin:0 0 16px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#fff;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 2px 12px rgba(0,0,0,.04)}
-.card small{color:#777;font-size:13px}
-.card .big{font-size:28px;font-weight:800;margin:6px 0 2px}
+h2{font-size:24px;margin:10px 0 2px}
+.sub{color:#777;font-size:14px;margin:0 0 14px}
+.grid2{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+.card{
+background:#fff;
+border-radius:20px;
+padding:16px;
+margin-bottom:12px;
+}
+.card small{color:#777}
+.card .big{font-size:26px;font-weight:800}
 .card p{color:#777;font-size:13px;margin:0}
-.bar{height:10px;background:#eeeaff;border-radius:20px;overflow:hidden;margin:12px 0 8px}
-.fill{height:100%;background:#6d5cff;width:0%;transition:.4s}
-input,select{width:100%;padding:13px;margin:6px 0;border-radius:14px;border:1.5px solid #eee;font-size:14px;background:#fafaff}
-button{padding:13px;border-radius:14px;border:none;font-weight:700;cursor:pointer;font-size:14px}
+.bar{
+height:10px;
+background:#eeeaff;
+border-radius:20px;
+overflow:hidden;
+margin:10px 0;
+}
+.fill{
+height:100%;
+background:#6d5cff;
+width:0%;
+}
+input,select{
+width:100%;
+padding:12px;
+margin:6px 0;
+border-radius:14px;
+border:1.5px solid #eee;
+}
+button{
+padding:12px;
+border-radius:14px;
+border:none;
+font-weight:700;
+cursor:pointer;
+}
 .btn-main{background:#6d5cff;color:#fff;width:100%}
 .btn-green{background:#22c55e;color:#fff;width:100%}
-.btn-gray{background:#f1f0ff;color:#333}
-button.small{width:auto;padding:7px 12px;font-size:12px;margin:2px;border-radius:10px}
-button.edit{background:#f59e0b;color:#fff} button.del{background:#ef4444;color:#fff}
-.alert{background:#fff7ed;border-left:4px solid #f59e0b;padding:11px;border-radius:12px;margin:7px 0;font-size:13px}
+.btn-gray{background:#f1f0ff}
+button.small{
+width:auto;
+padding:7px 10px;
+font-size:12px;
+margin:2px;
+}
+button.edit{background:#f59e0b;color:#fff}
+button.del{background:#ef4444;color:#fff}
+.alert{
+background:#fff7ed;
+border-left:4px solid #f59e0b;
+padding:11px;
+border-radius:12px;
+margin:7px 0;
+font-size:13px;
+}
 .alert.green{background:#dcfce7;border-color:#22c55e}
 .alert.blue{background:#dbeafe;border-color:#3b82f6}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:9px;border-bottom:1px solid #f0f0f0;text-align:left}
-.flex{display:flex;gap:8px} .flex>div{flex:1}
-.chip{display:inline-block;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700;color:#fff}
+table{width:100%;font-size:13px}
+td,th{padding:8px;border-bottom:1px solid #eee;text-align:left}
+.flex{display:flex;gap:8px}
+.flex>div{flex:1}
+.chip{
+display:inline-block;
+padding:5px 10px;
+border-radius:20px;
+font-size:12px;
+font-weight:700;
+color:#fff;
+}
 canvas{width:100%;height:140px}
-.timer{font-size:52px;text-align:center;font-weight:900;color:#6d5cff}
-.coach{background:#f0fdf4;border-radius:14px;padding:13px;font-size:13.5px;line-height:1.7;color:#333}
-.tt{background:#f5f3ff;border-radius:14px;padding:12px;margin:8px 0;font-size:13.5px;line-height:1.7}
-.page{display:none}.page.active{display:block}
+.timer{
+font-size:48px;
+text-align:center;
+font-weight:900;
+color:#6d5cff;
+}
+.coach{
+background:#f0fdf4;
+border-radius:14px;
+padding:12px;
+font-size:13px;
+line-height:1.6;
+}
+.tt{
+background:#f5f3ff;
+border-radius:14px;
+padding:12px;
+margin:8px 0;
+font-size:13px;
+}
+.page{display:none}
+.page.active{display:block}
 </style>
 </head>
 <body>
 <div class="header">
-<h1>StudySprint ✨</h1>
+<h1>StudySprint</h1>
 <p>Plan smarter. Learn better. Grow every day.</p>
 </div>
-
 <div class="tabs">
-<button class="active" onclick="showPage('dash',this)">Dashboard</button>
-<button onclick="showPage('planner',this)">Smart Planner</button>
-<button onclick="showPage('add',this)">Add Study</button>
-<button onclick="showPage('hist',this)">History</button>
+<button class="active"
+onclick="showPage('dash',this)">Dashboard</button>
+<button
+onclick="showPage('planner',this)">Smart Planner</button>
+<button
+onclick="showPage('add',this)">Add Study</button>
+<button
+onclick="showPage('hist',this)">History</button>
 </div>
-
 <div class="wrap">
-
-<!-- DASHBOARD - LIKE PHOTO 1 -->
 <div id="dash" class="page active">
-<h2>Your Dashboard ✨</h2>
+<h2>Your Dashboard</h2>
 <p class="sub">A little progress every day adds up.</p>
-
 <div class="grid2">
-<div class="card"><small>Study time · last 7 days</small><div class="big" id="totalHours">0m</div><p>Your learning time</p></div>
-<div class="card"><small>Study sessions</small><div class="big" id="totalSessions">0</div><p>Sessions in last 7 days</p></div>
-<div class="card"><small>Subjects</small><div class="big" id="subjectCount">0</div><p>Subjects you're tracking</p></div>
-<div class="card"><small>Weekly goal</small><div class="big" id="goalBig">10h</div><p>Your target</p></div>
+<div class="card">
+<small>Study time - last 7 days</small>
+<div class="big" id="totalHours">0m</div>
+<p>Your learning time</p>
 </div>
-
+<div class="card">
+<small>Study sessions</small>
+<div class="big" id="totalSessions">0</div>
+<p>Sessions in last 7 days</p>
+</div>
+<div class="card">
+<small>Subjects</small>
+<div class="big" id="subjectCount">0</div>
+<p>Subjects you track</p>
+</div>
+<div class="card">
+<small>Weekly goal</small>
+<div class="big" id="goalBig">10h</div>
+<p>Your target</p>
+</div>
+</div>
 <div class="card">
 <b>Weekly progress</b>
 <div class="bar"><div class="fill" id="progressFill"></div></div>
 <p id="progressText">0m of 10 hours completed</p>
-<div class="flex" style="margin-top:10px"><input type="number" id="goalInput" placeholder="Goal hours e.g. 10"><button class="btn-main" style="width:110px" onclick="saveGoal()">Set Goal</button></div>
+<div class="flex">
+<input type="number" id="goalInput" placeholder="Goal hours e.g. 10">
+<button class="btn-main" style="width:110px" onclick="saveGoal()">Set Goal</button>
 </div>
-
+</div>
 <div class="card">
 <b>Study time by subject</b>
 <canvas id="chart" width="320" height="140"></canvas>
 <div id="subjectList"></div>
-<p id="chartEmpty" style="text-align:center;color:#777">Add subjects in Smart Planner to see your chart.</p>
+<p id="chartEmpty" style="text-align:center;color:#777">Add entries to see chart.</p>
 </div>
-
 <div class="card">
 <b>Subject to revise</b>
-<p id="weakSub" style="font-size:18px;font-weight:700;color:#2d2a4a;margin:8px 0 2px">-</p>
-<p>Add confidence ratings to your study sessions to discover which subject needs more practice.</p>
+<p id="weakSub" style="font-size:18px;font-weight:700">-</p>
+<p>Add confidence ratings to find weak subject.</p>
 </div>
-
-<div class="card"><b>Smart Alerts - For All Subjects</b><div id="alerts"></div></div>
-
-<div class="card"><b>AI Study Coach</b><div class="coach" id="coachBox" style="margin-top:8px"></div><button class="btn-main" style="margin-top:10px" onclick="render()">Get New Suggestion</button></div>
-
-<div class="card"><b>Focus Timer</b><div class="timer" id="timerDisplay">25:00</div><div class="flex"><button class="btn-green" onclick="startTimer()">Start</button><button class="btn-gray" onclick="pauseTimer()">Pause</button><button class="btn-main" onclick="resetTimer()">Reset</button></div><p style="text-align:center">25 min Focus - 5 min Break</p><p style="text-align:center">🔥 <span id="streakText">0 Days Streak</span> • <span id="countdown"></span></p></div>
-</div>
-
-<!-- SMART PLANNER -->
-<div id="planner" class="page">
-<h2>Smart Planner ✨</h2><p class="sub">Exam date + Daily hours + Syllabus = Your smart plan.</p>
 <div class="card">
-<p style="color:#555;font-size:13px">Science is only an example. This works for all your subjects.</p>
+<b>Smart Alerts - For All Subjects</b>
+<div id="alerts"></div>
+</div>
+<div class="card">
+<b>AI Study Coach</b>
+<div class="coach" id="coachBox" style="margin-top:8px"></div>
+<button class="btn-main" style="margin-top:10px" onclick="render()">Get New Suggestion</button>
+</div>
+<div class="card">
+<b>Focus Timer</b>
+<div class="timer" id="timerDisplay">25:00</div>
+<div class="flex">
+<button class="btn-green" onclick="startTimer()">Start</button>
+<button class="btn-gray" onclick="pauseTimer()">Pause</button>
+<button class="btn-main" onclick="resetTimer()">Reset</button>
+</div>
+<p style="text-align:center">25 min Focus - 5 min Break</p>
+<p style="text-align:center"><span id="streakText">0 Days Streak</span> | <span id="countdown"></span></p>
+</div>
+</div>
+<div id="planner" class="page">
+<h2>Smart Planner</h2>
+<p class="sub">Exam date + Hours + Syllabus = Smart plan.</p>
+<div class="card">
 <input type="date" id="examDate">
-<input type="number" id="dailyHours" placeholder="How many hours per day? e.g. 3">
+<input type="number" id="dailyHours" placeholder="Hours per day? e.g. 3">
 <p><b>Remaining Syllabus - Chapters:</b></p>
 <div class="flex"><span>Maths</span><input type="number" id="syllMaths" placeholder="e.g. 5"></div>
 <div class="flex"><span>Science</span><input type="number" id="syllScience" placeholder="e.g. 4"></div>
 <div class="flex"><span>English</span><input type="number" id="syllEnglish" placeholder="e.g. 3"></div>
 <div class="flex"><span>Hindi</span><input type="number" id="syllHindi" placeholder="e.g. 2"></div>
 <div class="flex"><span>SST</span><input type="number" id="syllSST" placeholder="e.g. 4"></div>
-<input type="text" id="customSub" placeholder="Other subject? e.g. Computer - 3">
-<button class="btn-green" onclick="makeTimetable()">Create My Smart Time Table</button>
+<input type="text" id="customSub" placeholder="Other? e.g. Computer - 3">
+<button class="btn-green" onclick="makeTimetable()">Create Smart Time Table</button>
 <div id="timetableOut"></div>
 </div>
 </div>
-
-<!-- ADD STUDY -->
 <div id="add" class="page">
-<h2>Add Study ✨</h2><p class="sub">Log what you studied today.</p>
+<h2>Add Study</h2>
+<p class="sub">Log what you studied today.</p>
 <div class="card">
 <input type="date" id="date">
-<select id="subject"><option value="">Select Subject</option><option>Maths</option><option>Science</option><option>English</option><option>Hindi</option><option>Social Science</option><option>Other</option></select>
-<input type="number" id="minutes" placeholder="Minutes studied e.g. 45">
-<select id="confidence"><option value="">Confidence (1-5)</option><option value="1">1 - Very Low</option><option value="2">2 - Low</option><option value="3">3 - Medium</option><option value="4">4 - High</option><option value="5">5 - Very High</option></select>
+<select id="subject">
+<option value="">Select Subject</option>
+<option>Maths</option>
+<option>Science</option>
+<option>English</option>
+<option>Hindi</option>
+<option>Social Science</option>
+<option>Other</option>
+</select>
+<input type="number" id="minutes" placeholder="Minutes e.g. 45">
+<select id="confidence">
+<option value="">Confidence 1-5</option>
+<option value="1">1 - Very Low</option>
+<option value="2">2 - Low</option>
+<option value="3">3 - Medium</option>
+<option value="4">4 - High</option>
+<option value="5">5 - Very High</option>
+</select>
 <input type="text" id="topic" placeholder="Topic e.g. Algebra">
-<button class="btn-main" onclick="addEntry()">Save Entry</button><p id="msg" style="color:red"></p>
+<button class="btn-main" onclick="addEntry()">Save Entry</button>
+<p id="msg" style="color:red"></p>
 </div>
 </div>
-
-<!-- HISTORY - LIKE PHOTO 3 -->
 <div id="hist" class="page">
-<h2>History ✨</h2><p class="sub">All your study sessions, newest first.</p>
-<div
+<h2>History</h2>
+<p class="sub">All sessions, newest first.</p>
+<div class="card">
+<h3>Filter / Search</h3>
+<div class="flex">
+<select id="filterSub" onchange="render()">
+<option value="">All Subjects</option>
+<option>Maths</option>
+<option>Science</option>
+<option>English</option>
+<option>Hindi</option>
+<option>Social Science</option>
+<option>Other</option>
+</select>
+<input type="date" id="fromDate" onchange="render()">
+<input type="date" id="toDate" onchange="render()">
+</div>
+<input type="text" id="search" placeholder="Search topic..." oninput="render()">
+<button class="btn-gray" style="width:100%" onclick="clearFilter()">Clear Filter</button>
+</div>
+<div class="card">
+<table>
+<thead><tr><th>Date</th><th>Subject</th><th>Min</th><th>Conf</th><th>Action</th></tr></thead>
+<tbody id="history"></tbody>
+</table>
+</div>
+</div>
+</div>
+<script>
+function showPage(id,btn){
+let pages=document.querySelectorAll('.page');
+pages.forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+let btns=document.querySelectorAll('.tabs button');
+btns.forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+window.scrollTo(0,0);
+}
+let entries=JSON.parse(localStorage.getItem('studysprint')||'[]');
+let goal=parseFloat(localStorage.getItem('goal')||'10');
+let examDate=localStorage.getItem('examDate')||'';
+let editId=null;
+let timerSec=25*60;
+let timerInt=null;
+let isBreak=false;
+document.getElementById('goalInput').value=goal;
+document.getElementById('date').valueAsDate=new Date();
+if(examDate){
+document.getElementById('examDate').value=examDate;
+}
+function saveGoal(){
+let g=parseFloat(document.getElementById('goalInput').value);
+if(!g||g<=0){alert('Enter valid goal');return;}
+goal=g;
+localStorage.setItem('goal',g);
+render();
+}
+function save(){
+localStorage.setItem('studysprint',JSON.stringify(entries));
+}
+function addEntry(){
+let date=document.getElementById('date').value;
+let subject=document.getElementById('subject').value;
+let minutes=parseFloat(document.getElementById('minutes').value);
+let conf=parseInt(document.getElementById('confidence').value);
+let topic=document.getElementById('topic').value.trim();
+let msg=document.getElementById('msg');
+if(!date||!subject||!minutes||!conf){
+msg.textContent='Please fill all fields!';
+return;
+}
+if(minutes<=0||minutes>1440){
+msg.textContent='Minutes must be 1 to 1440';
+return;
+}
+if(new Date(date)>new Date().setHours(23,59,59)){
+msg.textContent='Future date not allowed!';
+return;
+}
+msg.textContent='';
+if(editId){
+let e=entries.find(x=>x.id==editId);
+e.date=date;e.subject=subject;
+e.minutes=minutes;e.conf=conf;e.topic=topic;
+editId=null;
+}else{
+entries.push({id:Date.now(),date,subject,minutes,conf,topic});
+}
+save();
+document.getElementById('minutes').value='';
+document.getElementById('topic').value='';
+render();
+showPage('dash',document.querySelector('.tabs button'));
+alert('Saved! Check Dashboard.');
+}
+function deleteEntry(id){
+if(confirm('Delete this entry?')){
+entries=entries.filter(e=>e.id!=id);
+save();render();
+}
+}
+function editEntry(id){
+let e=entries.find(x=>x.id==id);
+editId=id;
+document.getElementById('date').value=e.date;
+document.getElementById('subject').value=e.subject;
+document.getElementById('minutes').value=e.minutes;
+document.getElementById('confidence').value=e.conf;
+document.getElementById('topic').value=e.topic||'';
+showPage('add',document.querySelectorAll('.tabs button')[2]);
+}
+function clearFilter(){
+document.getElementById('filterSub').value='';
+document.getElementById('fromDate').value='';
+document.getElementById('toDate').value='';
+document.getElementById('search').value='';
+render();
+}
+function updateTimer(){
+let m=Math.floor(timerSec/60);
+let s=timerSec%60;
+let mm=m<10?'0'+m:m;
+let ss=s<10?'0'+s:s;
+document.getElementById('timerDisplay').textContent=mm+':'+ss;
+}
+function startTimer(){
+if(timerInt) return;
+timerInt=setInterval(()=>{
+timerSec--;
+updateTimer();
+if(timerSec<=0){
+clearInterval(timerInt);
+timerInt=null;
+if(!isBreak){
+alert('Focus done! Take 5 min break.');
+timerSec=5*60;isBreak=true;
+}else{
+alert('Break over!');
+timerSec=25*60;isBreak=false;
+}
+updateTimer();
+}
+},1000);
+}
+function pauseTimer(){clearInterval(timerInt);timerInt=null;}
+function resetTimer(){pauseTimer();timerSec=25*60;isBreak=false;updateTimer();}
+updateTimer();
+function colorFor(s){
+if(s=='Maths')return '#6d5cff';
+if(s=='Science')return '#22c55e';
+if(s=='English')return '#3b82f6';
+if(s=='Hindi')return '#f97316';
+if(s=='Social Science')return '#ec4899';
+return '#64748b';
+}
+function makeTimetable(){
+let exam=document.getElementById('examDate').value;
+let daily=parseFloat(document.getElementById('dailyHours').value);
+if(!exam||!daily){alert('Enter exam date and hours');return;}
+localStorage.setItem('examDate',exam);
+examDate=exam;
+let syll={};
+syll.Maths=parseFloat(document.getElementById('syllMaths').value)||0;
+syll.Science=parseFloat(document.getElementById('syllScience').value)||0;
+syll.English=parseFloat(document.getElementById('syllEnglish').value)||0;
+syll.Hindi=parseFloat(document.getElementById('syllHindi').value)||0;
+syll['Social Science']=parseFloat(document.getElementById('syllSST').value)||0;
+let custom=document.getElementById('customSub').value.trim();
+if(custom){
+let parts=custom.split('-');
+if(parts.length==2){syll[parts[0].trim()]=parseFloat(parts[1])||0;}
+}
+let confAvg={};
+for(let s in syll){
+let list=entries.filter(e=>e.subject==s);
+if(list.length){
+let sum=list.reduce((a,e)=>a+e.conf,0);
+confAvg[s]=sum/list.length;
+}else{confAvg[s]=3;}
+}
+let today=new Date();
+let days=Math.ceil((new Date(exam)-today)/86400000);
+if(days<1)days=1;
+let totalCh=0;
+for(let s in syll){totalCh+=syll[s];}
+if(totalCh==0){alert('Enter at least 1 chapter');return;}
+let weights={};let wTotal=0;
+for(let s in syll){
+if(syll[s]>0){
+weights[s]=syll[s]*(6-confAvg[s]);
+wTotal+=weights[s];
+}
+}
+let out='<div class="tt"><b>Exam in '+days+' days - '+daily+'h per day - Total '+totalCh+' chapters</b><br><br>';
+for(let s in weights){
+let perDay=Math.round((weights[s]/wTotal)*daily*60);
+out+='<b>'+s+'</b> - '+perDay+' min/day - '+syll[s]+' chapters - Conf '+confAvg[s].toFixed(1)+'/5<br>';
+}
+out+='<br><b>Tomorrow Plan:</b><br>';
+for(let s in weights){
+let perDay=Math.round((weights[s]/wTotal)*daily*60);
+out+='- '+s+' - '+perDay+' min<br>';
+}
+out+='<br>Weak subjects get more time.</div>';
+document.getElementById('timetableOut').innerHTML=out;
+render();
+}
+function render(){
+let fSub=document.getElementById('filterSub').value;
+let from=document.getElementById('fromDate').value;
+let to=document.getElementById('toDate').value;
+let q=document.getElementById('search').value.toLowerCase();
+let filtered=[...entries].sort((a,b)=>b.date.localeCompare(a.date));
+if(fSub){filtered=filtered.filter(e=>e.subject==fSub);}
+if(from){filtered=filtered.filter(e=>e.date>=from);}
+if(to){filtered=filtered.filter(e=>e.date<=to);}
+if(q){filtered=filtered.filter(e=>(e.topic||'').toLowerCase().includes(q)||e.subject.toLowerCase().includes(q));}
+let histHtml='';
+filtered.forEach(e=>{
+histHtml+='<tr><td>'+e.date+'<br><small>'+(e.topic||'')+'</small></td>';
+histHtml+='<td><span class="chip" style="background:'+colorFor(e.subject)+'">'+e.subject+'</span></td>';
+histHtml+='<td>'+e.minutes+'m</td><td>'+e.conf+'/5</td>';
+histHtml+='<td><button class="small edit" onclick="editEntry('+e.id+')">Edit</button>';
+histHtml+='<button class="small del" onclick="deleteEntry('+e.id+')">Del</button></td></tr>';
+});
+if(!histHtml){histHtml='<tr><td colspan=5>No entries yet</td></tr>';}
+document.getElementById('history').innerHTML=histHtml;
+let today=new Date();
+let seven=new Date();
+seven.setDate(today.getDate()-6);
+let week=entries.filter(e=>{
+let d=new Date(e.date);
+return d>=seven&&d<=today;
+});
+let totalMin=0;
+week.forEach(e=>{totalMin+=e.minutes;});
+let totalH=totalMin/60;
+let totalTxt=totalMin>=60?totalH.toFixed(1)+'h':totalMin+'m';
+document.getElementById('totalHours').textContent=totalTxt;
+document.getElementById('totalSessions').textContent=week.length;
+let subSet=new Set(week.map(e=>e.subject));
+document.getElementById('subjectCount').textContent=subSet.size;
+document.getElementById('goalBig').textContent=goal+'h';
+let perc=Math.min(100,(totalMin/(goal*60))*100);
+document.getElementById('progressFill').style.width=perc+'%';
+document.getElementById('progressText').textContent=totalTxt+' of '+goal+' hours completed';
+let bySub={};let byConf={};
+week.forEach(e=>{
+bySub[e.subject]=(bySub[e.subject]||0)+e.minutes;
+if(!byConf[e.subject])byConf[e.subject]=[];
+byConf[e.subject].push(e.conf);
+});
+let weakest='-';let low=6;
+for(let s in byConf){
+let avg=byConf[s].reduce((a,b)=>a+b,0)/byConf[s].length;
+if(avg<low){low=avg;weakest=s+' ('+avg.toFixed(1)+')';}
+}
+document.getElementById('weakSub').textContent=weakest;
+let hasData=Object.keys(bySub).length>0;
+document.getElementById('chartEmpty').style.display=hasData?'none':'block';
+let subHtml='';
+for(let s in bySub){
+subHtml+='<p><span class="chip" style="background:'+colorFor(s)+'">'+s+'</span> '+(bySub[s]/60).toFixed(1)+'h</p>';
+}
+document.getElementById('subjectList').innerHTML=subHtml;
+let c=document.getElementById('chart');
+let ctx=c.getContext('2d');
+ctx.clearRect(0,0,320,140);
+let subs=Object.keys(bySub);
+let max=Math.max(...Object.values(bySub),1);
+subs.forEach((s,i)=>{
+let h=(bySub[s]/max)*110;
+ctx.fillStyle=colorFor(s);
+ctx.fillRect(12+i*52,130-h,36,h);
+ctx.fillStyle='#333';
+ctx.font='bold 11px Arial';
+ctx.fillText(s.substring(0,6),12+i*52,142);
+});
+let alerts=document.getElementById('alerts');
+let html='';
+let allSubs=[...new Set(entries.map(e=>e.subject))];
+if(allSubs.length==0){
+html+='<div class="alert blue">Add first entry - alerts will appear here!</div>';
+}
+allSubs.forEach(s=>{
+let last=entries.filter(e=>e.subject==s).sort((a,b)=>b.date.localeCompare(a.date))[0];
+let diff=Math.floor((today-new Date(last.date))/86400000);
+if(diff>=3){
+html+='<div class="alert">You have not studied '+s+' for '+diff+' days. Time to revise!</div>';
+}else{
+html+='<div class="alert green">'+s+' - Last studied '+diff+' day(s) ago. Good!</div>';
+}
+});
+let remaining=goal-totalH;
+if(remaining>0){
+html+='<div class="alert">You are '+remaining.toFixed(1)+' hours short of target.</div>';
+}else if(entries.length>0){
+html+='<div class="alert green">You reached target! Great!</div>';
+}
+alerts.innerHTML=html;
+if(examDate){
+let diff=Math.ceil((new Date(examDate)-today)/86400000);
+document.getElementById('countdown').textContent=diff>=0?diff+' days left for Exam':'Exam passed';
+}
+let dates=[...new Set(entries.map(e=>e.date))].sort().reverse();
+let streak=0;let cur=new Date();cur.setHours(0,0,0,0);
+for(let i=0;i<dates.length;i++){
+let d=new Date(dates[i]);d.setHours(0,0,0,0);
+let diff=Math.floor((cur-d)/86400000);
+if(diff==streak||(streak==0&&diff<=1)){streak++;cur=d;}else{break;}
+}
+document.getElementById('streakText').textContent=streak+' Days Streak';
+let coach='';
+if(entries.length==0){
+coach='Hello! I am your AI Coach. Enter exam date and syllabus in Smart Planner, then add one entry - I will make your timetable!';
+}else{
+coach+='This week: <b>'+totalH.toFixed(1)+' hours</b> in '+week.length+' sessions.<br>';
+if(weakest!='-'){coach+='Weakest: <b>'+weakest+'</b> - Timetable will give it more time.<br>';}
+if(remaining>0){coach+='You are '+remaining.toFixed(1)+' hours short.<br>';}
+coach+='Tip: Use Focus Timer - 25 min study, 5 min break.';
+}
+document.getElementById('coachBox').innerHTML=coach;
+}
+render();
+</script>
+</body>
+  </html>
